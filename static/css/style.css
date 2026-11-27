@@ -98,12 +98,90 @@ footer a {
     color: var(--cor-secundaria);
 }
 
-@media (max-width: 768px) {
-    .stat-card .stat-value {
-        font-size: 1.5rem;
+.navbar-brand img {
+    border-radius: 50%;
+    border: 2px solid rgba(255, 253, 247, 0.3); 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    object-fit: cover;  
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.05);  
+}
+
+.navbar-brand span {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0; 
+}
+
+.animate-fade-in:nth-child(1) { animation-delay: 0.05s; }
+.animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
+.animate-fade-in:nth-child(3) { animation-delay: 0.15s; }
+.animate-fade-in:nth-child(4) { animation-delay: 0.2s; }
+
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    min-height: 100px;
+}
+
+.error-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 0.5rem;
+    color: #856404;
+    font-size: 0.9rem;
+}
+
+.error-message i {
+    font-size: 1.2rem;
+}
+
+.last-updated {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 0.25rem;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img {
+        height: 30px !important;
     }
     
-    h1 {
-        font-size: 1.5rem;
+    .navbar-brand span {
+        font-size: 0.95rem;
     }
 }

@@ -1,21 +1,5 @@
-/**
- * ObservaClima — Script principal do dashboard
- * 
- * Responsável por:
- * - Consumir os endpoints da API
- * - Renderizar os cards de estatísticas
- * - Criar os gráficos com Chart.js
- * - Atualizar a seção de dias extremos
- */
-
-// URL base da API
 const API_BASE_URL = '/api/weather';
 
-/**
- * Função utilitária para fazer requisições à API
- * @param {string} endpoint - O endpoint da API (ex: '/stats/')
- * @returns {Promise} - Promise com a resposta em JSON
- */
 async function fetchAPI(endpoint) {
     try {
         const response = await fetch(`${API_BASE_URL}${endpoint}`);
@@ -29,24 +13,21 @@ async function fetchAPI(endpoint) {
     }
 }
 
-/**
- * Carrega e renderiza os cards de estatísticas gerais
- * Consome o endpoint: /api/weather/stats/
- */
 async function loadStatsCards() {
+    console.log('🔄 Carregando cards de estatísticas...');
+    
     try {
         const data = await fetchAPI('/stats/');
         
-        // Atualiza cada card com o valor correspondente
+        // Substitui o conteúdo (incluindo o spinner) pelo valor
         document.getElementById('stat-avg-max').textContent = `${data.avg_temp_max}°C`;
         document.getElementById('stat-avg-min').textContent = `${data.avg_temp_min}°C`;
         document.getElementById('stat-avg-temp').textContent = `${data.avg_temp_avg}°C`;
         document.getElementById('stat-total-precip').textContent = `${data.total_precipitation} mm`;
         
-        console.log('Cards de estatísticas carregados com sucesso');
+        console.log('✓ Cards carregados com sucesso');
     } catch (error) {
-        console.error('Erro ao carregar estatísticas:', error);
-        // Em caso de erro, mostra mensagem nos cards
+        console.error('✗ Erro ao carregar estatísticas:', error);
         document.getElementById('stat-avg-max').textContent = 'Erro';
         document.getElementById('stat-avg-min').textContent = 'Erro';
         document.getElementById('stat-avg-temp').textContent = 'Erro';
@@ -54,30 +35,22 @@ async function loadStatsCards() {
     }
 }
 
-/**
- * Carrega e renderiza o gráfico de temperatura ao longo do tempo
- * Consome o endpoint: /api/weather/trends/
- */
 async function loadTemperatureChart() {
+    console.log('🔄 Carregando gráfico de temperatura...');
+    
     try {
         const data = await fetchAPI('/trends/');
         
-        // Extrai as datas e formata para "DD/MM"
         const labels = data.map(item => {
             const date = new Date(item.date);
             return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
         });
         
-        // Extrai as temperaturas médias diárias
         const tempAvgData = data.map(item => item.temp_avg);
-        
-        // Extrai as médias móveis de 7 dias
         const movingAvgData = data.map(item => item.moving_avg_7d);
         
-        // Seleciona o canvas do gráfico
         const ctx = document.getElementById('temperatureChart').getContext('2d');
         
-        // Cria o gráfico
         new Chart(ctx, {
             type: 'line',
             data: {
@@ -111,10 +84,7 @@ async function loadTemperatureChart() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
-                    },
+                    legend: { display: true, position: 'top' },
                     tooltip: {
                         mode: 'index',
                         intersect: false,
@@ -127,23 +97,13 @@ async function loadTemperatureChart() {
                 },
                 scales: {
                     x: {
-                        title: {
-                            display: true,
-                            text: 'Data'
-                        },
-                        grid: {
-                            display: false
-                        }
+                        title: { display: true, text: 'Data' },
+                        grid: { display: false }
                     },
                     y: {
-                        title: {
-                            display: true,
-                            text: 'Temperatura (°C)'
-                        },
+                        title: { display: true, text: 'Temperatura (°C)' },
                         beginAtZero: false,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
                     }
                 },
                 interaction: {
@@ -154,17 +114,18 @@ async function loadTemperatureChart() {
             }
         });
         
-        console.log('Gráfico de temperatura carregado com sucesso');
+        console.log('✓ Gráfico de temperatura carregado');
     } catch (error) {
-        console.error('Erro ao carregar gráfico de temperatura:', error);
+        console.error('✗ Erro ao carregar gráfico de temperatura:', error);
     }
 }
 
 async function loadPrecipitationChart() {
+    console.log('🔄 Carregando gráfico de precipitação...');
+    
     try {
         const data = await fetchAPI('/monthly/');
         
-        // Extrai os meses (ex: "2026-08" → "Ago/2026")
         const labels = data.map(item => {
             const [year, month] = item.month.split('-');
             const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 
@@ -172,13 +133,10 @@ async function loadPrecipitationChart() {
             return `${monthNames[parseInt(month) - 1]}/${year}`;
         });
         
-        // Extrai o total de precipitação de cada mês
         const precipitationData = data.map(item => item.total_precipitation_mm);
         
-        // Seleciona o canvas do gráfico
         const ctx = document.getElementById('precipitationChart').getContext('2d');
         
-        // Cria o gráfico de barras
         new Chart(ctx, {
             type: 'bar',
             data: {
@@ -190,17 +148,14 @@ async function loadPrecipitationChart() {
                     borderColor: '#E8A838',
                     borderWidth: 1,
                     borderRadius: 5,
-                    hoverBackgroundColor: 'rgba(232, 168, 56, 0.9)',
+                    hoverBackgroundColor: 'rgba(232, 168, 56, 0.9)'
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
-                    },
+                    legend: { display: true, position: 'top' },
                     tooltip: {
                         callbacks: {
                             label: function(context) {
@@ -211,50 +166,65 @@ async function loadPrecipitationChart() {
                 },
                 scales: {
                     x: {
-                        title: {
-                            display: true,
-                            text: 'Mês'
-                        },
-                        grid: {
-                            display: false
-                        }
+                        title: { display: true, text: 'Mês' },
+                        grid: { display: false }
                     },
                     y: {
-                        title: {
-                            display: true,
-                            text: 'Precipitação (mm)'
-                        },
-                        beginAtZero: true,  // Começa do zero para não distorcer
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
+                        title: { display: true, text: 'Precipitação (mm)' },
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
                     }
                 }
             }
         });
         
-        console.log('Gráfico de precipitação mensal carregado com sucesso');
+        console.log('✓ Gráfico de precipitação carregado');
     } catch (error) {
-        console.error('Erro ao carregar gráfico de precipitação:', error);
+        console.error('✗ Erro ao carregar gráfico de precipitação:', error);
     }
 }
 
-/**
- * Função principal — chamada quando a página carrega
- */
-async function initDashboard() {
-    console.log('ObservaClima Dashboard inicializado');
+async function loadExtremes() {
+    console.log('🔄 Carregando dias extremos...');
     
-    // Carrega os cards de estatísticas
-    await loadStatsCards();
-    
-    // Carrega o gráfico de temperatura
-    await loadTemperatureChart();
-    
-    // Carrega o gráfico de precipitação mensal
-    await loadPrecipitationChart();
-    
+    try {
+        const data = await fetchAPI('/extremes/');
+        
+        const formatDate = (dateStr) => {
+            const [year, month, day] = dateStr.split('-');
+            return `${day}/${month}/${year}`;
+        };
+        
+        if (data.hottest_day) {
+            document.getElementById('extreme-hottest-date').textContent = formatDate(data.hottest_day.date);
+            document.getElementById('extreme-hottest-temp').textContent = `${data.hottest_day.temp_max}°C`;
+        }
+        
+        if (data.coldest_day) {
+            document.getElementById('extreme-coldest-date').textContent = formatDate(data.coldest_day.date);
+            document.getElementById('extreme-coldest-temp').textContent = `${data.coldest_day.temp_min}°C`;
+        }
+        
+        if (data.rainiest_day) {
+            document.getElementById('extreme-rainiest-date').textContent = formatDate(data.rainiest_day.date);
+            document.getElementById('extreme-rainiest-precip').textContent = `${data.rainiest_day.precipitation} mm`;
+        }
+        
+        console.log('✓ Dias extremos carregados');
+    } catch (error) {
+        console.error('✗ Erro ao carregar dias extremos:', error);
+    }
 }
 
-// Executa quando a página terminar de carregar
+async function initDashboard() {
+    console.log('🚀 ObservaClima Dashboard inicializado');
+    
+    await loadStatsCards();
+    await loadTemperatureChart();
+    await loadPrecipitationChart();
+    await loadExtremes();
+    
+    console.log('✅ Dashboard carregado completamente');
+}
+
 document.addEventListener('DOMContentLoaded', initDashboard);
