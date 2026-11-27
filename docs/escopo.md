@@ -53,8 +53,8 @@ Desenvolver um sistema web funcional e robusto para monitoramento climático loc
 - [x] Pipeline ETL funcional (Extract, Validate, Transform, Load).
 - [x] Banco de dados PostgreSQL configurado e populado.
 - [x] API REST desenvolvida e testada.
-- [ ] Dashboard web integrado.
-- [ ] Sistema de autenticação e automatização (Cron/Task Scheduler).
+- [x] Dashboard web integrado.
+- [x] Sistema de autenticação e automatização (Cron/Task Scheduler).
 
 ---
 
@@ -70,6 +70,6 @@ Desenvolver um sistema web funcional e robusto para monitoramento climático loc
 | **6** | Criação do projeto Django e integração com o banco | Concluído |
 | **7** | Modelagem de dados (`WeatherRecord`) e carga (Load) | Concluído |
 | **8** | Desenvolvimento da API REST (DRF) com endpoints básicos | Concluído |
-| **9** | Implementação de indicadores avançados | Em andamento |
-| **10** | Integração com o Dashboard (Frontend + Chart.js) | Pendente |
-| **11** | Automatização das coletas e testes finais | Pendente |
+| **9** | Implementação de indicadores avançados | Concluído |
+| **10** | Integração com o Dashboard (Frontend + Chart.js) | Concluído |
+| **11** | Automatização das coletas e testes finais | Concluído |
