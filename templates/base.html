@@ -23,8 +23,9 @@
     
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">
-                <i class="bi bi-cloud-sun"></i> ObservaClima
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'dashboard' %}">
+                <img src="{% static 'img/logo.png' %}" alt="ObservaClima Logo" height="40" class="me-2" border-radius="20">
+                <span class="fw-bold">ObservaClima</span>
             </a>
             <span class="navbar-text text-white">
                 Monitoramento meteorológico de Recife/PE
