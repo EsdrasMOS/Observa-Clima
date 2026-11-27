@@ -1,7 +1,11 @@
+"""
+URL configuration for observaclima project.
+"""
+
 from django.contrib import admin
 from django.urls import path, include
-# Principais rotas
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('climate.urls')),  # Inclui as rotas do app climate
+    path('', include('climate.urls')),  # ← Inclui as URLs do climate na raiz
 ]

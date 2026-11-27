@@ -136,3 +136,8 @@ class WeatherRecordViewSet(viewsets.ReadOnlyModelViewSet):
 
 # Import para o action stats
 from django.db.models import Count
+
+# Retorna como template HTML
+from django.shortcuts import render
+def dashboard_view(request):
+    return render(request, 'dashboard.html')
