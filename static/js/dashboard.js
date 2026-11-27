@@ -86,23 +86,23 @@ async function loadTemperatureChart() {
                     {
                         label: 'Temp. Média Diária (°C)',
                         data: tempAvgData,
-                        borderColor: '#0d6efd',  // Azul
-                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                        borderColor: '#7A4B2E',
+                        backgroundColor: 'rgba(122, 75, 46, 0.1)',
                         borderWidth: 2,
                         pointRadius: 3,
                         pointHoverRadius: 5,
-                        tension: 0.1,  // Suaviza a linha levemente
+                        tension: 0.1,
                         fill: false
                     },
                     {
                         label: 'Média Móvel 7 dias (°C)',
                         data: movingAvgData,
-                        borderColor: '#dc3545',  // Vermelho
-                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        borderColor: '#D97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)',
                         borderWidth: 3,
                         pointRadius: 4,
                         pointHoverRadius: 6,
-                        tension: 0.3,  // Mais suave
+                        tension: 0.3,
                         fill: false
                     }
                 ]
@@ -160,9 +160,85 @@ async function loadTemperatureChart() {
     }
 }
 
-/**
- * Função principal — chamada quando a página carrega
- */
+async function loadPrecipitationChart() {
+    try {
+        const data = await fetchAPI('/monthly/');
+        
+        // Extrai os meses (ex: "2026-08" → "Ago/2026")
+        const labels = data.map(item => {
+            const [year, month] = item.month.split('-');
+            const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 
+                               'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            return `${monthNames[parseInt(month) - 1]}/${year}`;
+        });
+        
+        // Extrai o total de precipitação de cada mês
+        const precipitationData = data.map(item => item.total_precipitation_mm);
+        
+        // Seleciona o canvas do gráfico
+        const ctx = document.getElementById('precipitationChart').getContext('2d');
+        
+        // Cria o gráfico de barras
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Precipitação Total (mm)',
+                    data: precipitationData,
+                    backgroundColor: 'rgba(232, 168, 56, 0.7)',
+                    borderColor: '#E8A838',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    hoverBackgroundColor: 'rgba(232, 168, 56, 0.9)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label}: ${context.parsed.y} mm`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Mês'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Precipitação (mm)'
+                        },
+                        beginAtZero: true,  // Começa do zero para não distorcer
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        console.log('Gráfico de precipitação mensal carregado com sucesso');
+    } catch (error) {
+        console.error('Erro ao carregar gráfico de precipitação:', error);
+    }
+}
+
 /**
  * Função principal — chamada quando a página carrega
  */
@@ -175,9 +251,9 @@ async function initDashboard() {
     // Carrega o gráfico de temperatura
     await loadTemperatureChart();
     
-    // Nas próximas subtarefas, vamos adicionar:
-    // await loadPrecipitationChart();
-    // await loadExtremes();
+    // Carrega o gráfico de precipitação mensal
+    await loadPrecipitationChart();
+    
 }
 
 // Executa quando a página terminar de carregar

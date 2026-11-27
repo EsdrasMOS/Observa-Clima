@@ -1,8 +1,20 @@
+:root {
+    --cor-primaria: #7A4B2E;       
+    --cor-secundaria: #E8A838;     
+    --cor-fundo: #FDF6EC;           
+    --cor-card: #FFFDF7;            
+    --cor-texto: #3E2723;           
+    --cor-texto-suave: #6D4C41;     
+    --cor-borda: #D7CCC8;           
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
 }
 
 main {
@@ -10,47 +22,80 @@ main {
 }
 
 .navbar {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+    background: linear-gradient(135deg, #7A4B2E 0%, #5D3A22 100%) !important;
+    box-shadow: 0 2px 8px rgba(122, 75, 46, 0.2);
+}
+
+.navbar-brand, .navbar-text {
+    color: #FFFDF7 !important;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--cor-primaria);
+}
+
+.text-muted {
+    color: var(--cor-texto-suave) !important;
 }
 
 .card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    border: none;
-    border-radius: 0.5rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.75rem;
+    background-color: var(--cor-card);
 }
 
 .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1.5rem rgba(122, 75, 46, 0.15) !important;
+}
+
+.card-header {
+    background-color: var(--cor-card) !important;
+    border-bottom: 2px solid var(--cor-secundaria);
+    color: var(--cor-primaria);
 }
 
 .stat-card {
-    border-left: 4px solid #0d6efd;
+    border-left: 5px solid var(--cor-secundaria);
+    background: linear-gradient(135deg, #FFFDF7 0%, #FDF6EC 100%);
 }
 
 .stat-card .stat-value {
     font-size: 2rem;
     font-weight: bold;
-    color: #0d6efd;
+    color: var(--cor-primaria);
 }
 
 .stat-card .stat-label {
-    font-size: 0.9rem;
-    color: #6c757d;
+    font-size: 0.85rem;
+    color: var(--cor-texto-suave);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    margin-top: 0.5rem;
+}
+
+.stat-card i {
+    color: var(--cor-secundaria);
 }
 
 canvas {
     max-height: 400px;
 }
 
-#temperatureChart {
+#temperatureChart,
+#precipitationChart {
     height: 350px !important;
 }
 
 footer {
     margin-top: auto;
+    background-color: var(--cor-primaria) !important;
+    color: #FFFDF7;
+}
+
+footer a {
+    color: var(--cor-secundaria);
 }
 
 @media (max-width: 768px) {
