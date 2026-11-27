@@ -45,6 +45,10 @@ canvas {
     max-height: 400px;
 }
 
+#temperatureChart {
+    height: 350px !important;
+}
+
 footer {
     margin-top: auto;
 }
